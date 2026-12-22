@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "title": "Agent 网格",
+    "description": "为长时间运行的 DSH Agent 提供多 lead 名册、直接消息投递、强制停止、完全权限供给与上下文刷新提醒。",
+    "detail": "docs/DETAIL.md"
+  },
+  "mesh": {
+    "panel": "Agent 网格",
+    "leads": "领导者",
+    "members": "绑定成员",
+    "unassigned": "未绑定会话",
+    "deliveries": "投递记录",
+    "alerts": "上下文提醒",
+    "setLead": "设为 lead",
+    "unsetLead": "取消 lead",
+    "bind": "绑定到 lead",
+    "unbind": "解绑",
+    "stop": "强制停止",
+    "refreshLead": "刷新 lead",
+    "refreshMember": "刷新成员",
+    "fixPermission": "设为完全权限",
+    "deliveryMode": "投递策略",
+    "steer": "插话",
+    "queue": "排队",
+    "fullAccess": "完全权限",
+    "limitedAccess": "受限权限",
+    "context": "上下文",
+    "accepted": "已接受",
+    "failed": "失败",
+    "refresh": "刷新",
+    "alert": "提醒",
+    "empty": "暂无记录",
+    "cancel": "取消",
+    "confirm": "确定",
+    "selectSession": "选择会话",
+    "selectLead": "选择 lead",
+    "openSession": "打开会话"
+  }
+}

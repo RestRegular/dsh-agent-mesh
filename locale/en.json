@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "title": "Agent mesh",
+    "description": "Multi-lead session roster, direct messaging, forced stop, permission provisioning and context-refresh alerts for long-running DSH agents.",
+    "detail": "docs/DETAIL.md"
+  },
+  "mesh": {
+    "panel": "Agent mesh",
+    "leads": "Leads",
+    "members": "Members",
+    "unassigned": "Unassigned sessions",
+    "deliveries": "Delivery log",
+    "alerts": "Context alerts",
+    "setLead": "Set as lead",
+    "unsetLead": "Remove lead",
+    "bind": "Bind to lead",
+    "unbind": "Unbind",
+    "stop": "Force stop",
+    "refreshLead": "Refresh lead",
+    "refreshMember": "Refresh member",
+    "fixPermission": "Set full access",
+    "deliveryMode": "Delivery mode",
+    "steer": "Interrupt (steer)",
+    "queue": "Queue",
+    "fullAccess": "Full access",
+    "limitedAccess": "Limited access",
+    "context": "Context",
+    "accepted": "Accepted",
+    "failed": "Failed",
+    "refresh": "Refresh",
+    "alert": "Alert",
+    "empty": "No entries yet",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "selectSession": "Select a session",
+    "selectLead": "Select a lead",
+    "openSession": "Open session"
+  }
+}
