@@ -441,6 +441,7 @@ export class MeshService extends RemoteService {
     return {
       leads,
       unassigned: sessions.items.filter(item => !bound.has(item.sessionId)),
+      sessions: sessions.items,
       deliveryMode: state.deliveryMode,
       contextThreshold: state.contextThreshold,
       records: state.recentDeliveries,

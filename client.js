@@ -8,13 +8,7 @@ window.__ModuleLoader__.load({
 
     const STYLE_ID = 'dsh-agent-mesh-styles'
     const CSS = `
-.mesh-page {
-  --mesh-radius: var(--dsw-radius-xl, 14px);
-  --mesh-radius-sm: var(--dsw-radius-md, 8px);
-  box-sizing: border-box; width: 100%; max-width: 1040px; margin: 0 auto;
-  padding: 28px 28px 64px; color: var(--dsw-alias-label-primary);
-  font-size: 13px; line-height: 20px;
-}
+.mesh-page { --mesh-radius: var(--dsw-radius-xl, 14px); --mesh-radius-sm: var(--dsw-radius-md, 8px); box-sizing: border-box; width: 100%; max-width: 1040px; margin: 0 auto; padding: 28px 28px 64px; color: var(--dsw-alias-label-primary); font-size: 13px; line-height: 20px; }
 .mesh-page * { box-sizing: border-box; }
 .mesh-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 0.5px solid var(--dsw-alias-border-l3); }
 .mesh-title-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -53,10 +47,14 @@ window.__ModuleLoader__.load({
 .mesh-btn-danger { color: var(--dsw-alias-state-error-primary); border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 28%, transparent); }
 @media (hover: hover) { .mesh-btn-danger:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover-danger); } }
 .mesh-btn-ghost { border-color: transparent; background: transparent; color: var(--dsw-alias-label-secondary); }
-.mesh-select { height: 30px; padding: 0 9px; border-radius: var(--dsw-radius-md, 8px); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-l1); color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; cursor: pointer; }
-.mesh-segmented { display: inline-flex; padding: 2px; gap: 2px; border: 0.5px solid var(--dsw-alias-border-l3); border-radius: var(--dsw-radius-md, 8px); background: var(--dsw-alias-bg-l2); }
-.mesh-segmented > button { height: 24px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-size: 12px; cursor: pointer; }
-.mesh-segmented > button[data-active='true'] { background: var(--dsw-alias-bg-l1); color: var(--dsw-alias-label-primary); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+.mesh-dropdown { position: relative; display: inline-block; }
+.mesh-dropdown-trigger { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border-radius: var(--dsw-radius-md, 8px); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-l1); color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; cursor: pointer; }
+.mesh-dropdown-trigger:disabled { opacity: 0.45; cursor: not-allowed; }
+.mesh-dropdown-chevron { font-size: 10px; opacity: 0.6; }
+.mesh-dropdown-menu { position: absolute; top: calc(100% + 4px); right: 0; min-width: 140px; max-height: 280px; overflow-y: auto; padding: 4px; border-radius: var(--dsw-radius-md, 8px); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-l1); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22); z-index: 1100; }
+.mesh-dropdown-item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 30px; padding: 5px 9px; border: 0; border-radius: 6px; background: transparent; color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+.mesh-dropdown-item[data-active='true'] { color: var(--dsw-alias-state-business-primary); font-weight: 500; }
+@media (hover: hover) { .mesh-dropdown-item:hover { background: var(--dsw-alias-interactive-bg-hover); } }
 .mesh-error { padding: 10px 12px; margin-bottom: 18px; border-radius: var(--mesh-radius-sm); border: 0.5px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 25%, transparent); background: var(--dsw-alias-interactive-bg-hover-danger); color: var(--dsw-alias-state-error-primary); font-size: 12px; }
 .mesh-timeline { display: flex; flex-direction: column; gap: 8px; }
 .mesh-event { position: relative; padding: 10px 14px 10px 18px; border: 0.5px solid var(--dsw-alias-border-l3); border-radius: var(--mesh-radius-sm); background: var(--dsw-alias-bg-l1); }
@@ -73,9 +71,11 @@ window.__ModuleLoader__.load({
 .mesh-modal { width: min(460px, 100%); padding: 20px; border-radius: var(--mesh-radius); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-l1); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28); }
 .mesh-modal-title { margin: 0 0 14px; font-size: 15px; font-weight: 600; }
 .mesh-modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.mesh-menu-item { display: flex; align-items: center; width: 100%; min-height: 30px; padding: 4px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+@media (hover: hover) { .mesh-menu-item:hover { background: var(--dsw-alias-interactive-bg-hover); } }
 `
 
-    function installStyles(ctx) {
+    function installStyles() {
       if (typeof document === 'undefined') return () => {}
       let style = document.getElementById(STYLE_ID)
       if (style === null) {
@@ -100,11 +100,9 @@ window.__ModuleLoader__.load({
         limitedAccess: 'Limited access', context: 'Context', accepted: 'Accepted',
         failed: 'Failed', refresh: 'Refresh', alert: 'Alert', empty: 'Nothing here yet',
         noMembers: 'No bound members', cancel: 'Cancel', confirm: 'Confirm',
-        selectSession: 'Select a session', openSession: 'Open session',
+        selectSession: 'Select a session', selectLead: 'Select a lead', openSession: 'Open session',
         leadBadge: 'LEAD', modeHint: 'Default delivery', errorPrefix: 'Error',
-        added: 'Member added', permission: 'Permission', stopped: 'Force stopped',
-        archived: 'Archived', leadSet: 'Lead set', leadUnset: 'Lead removed',
-        bound: 'Bound', unbound: 'Unbound',
+        bindTo: 'Bind to…', noCandidates: 'No available sessions',
       },
       zh: {
         panel: 'Agent 网格', subtitle: '多领导者名册与即时消息投递',
@@ -117,11 +115,9 @@ window.__ModuleLoader__.load({
         limitedAccess: '受限权限', context: '上下文', accepted: '已投递',
         failed: '投递失败', refresh: '刷新', alert: '提醒', empty: '暂无记录',
         noMembers: '尚未绑定成员', cancel: '取消', confirm: '确定',
-        selectSession: '选择会话', openSession: '打开会话',
+        selectSession: '选择会话', selectLead: '选择 lead', openSession: '打开会话',
         leadBadge: 'LEAD', modeHint: '默认投递方式', errorPrefix: '出错',
-        added: '添加成员', permission: '权限', stopped: '强制停止',
-        archived: '归档', leadSet: '设为 lead', leadUnset: '取消 lead',
-        bound: '绑定', unbound: '解绑',
+        bindTo: '绑定到…', noCandidates: '暂无可选会话',
       },
     }
 
@@ -142,35 +138,94 @@ window.__ModuleLoader__.load({
       return React.useCallback(key => dict[key] ?? key, [dict])
     }
 
-    function useMeshState(ctx) {
+    // Strict descriptor codecs for mounting our custom Host Remote namespace on the Client.
+    function codec(typeSymbol) {
+      return { mode: 'strict', typeSymbol, create: () => ({ parse: value => value }) }
+    }
+    function descriptor(method, params) {
+      return {
+        id: `@restregular/dsh-agent-mesh#mesh/${method}`,
+        service: 'meshRemote',
+        namespace: 'mesh',
+        method,
+        invocation: { kind: 'direct' },
+        parameters: params.map(name => ({
+          name, wire: name, source: 'json', codec: codec(`mesh/${method}:${name}`),
+        })),
+        result: codec(`mesh/${method}:result`),
+      }
+    }
+    const MESH_REMOTE = {
+      package: '@restregular/dsh-agent-mesh',
+      descriptors: [
+        descriptor('getState', []),
+        descriptor('setLead', ['args']),
+        descriptor('bindMember', ['args']),
+        descriptor('unbindMember', ['args']),
+        descriptor('setDeliveryMode', ['args']),
+        descriptor('setFullAccess', ['args']),
+        descriptor('stopMember', ['args']),
+        descriptor('refreshLead', ['args']),
+        descriptor('refreshMember', ['args']),
+        descriptor('sendMessage', ['args']),
+      ],
+    }
+
+    let remoteReady = Promise.resolve()
+    let remoteDisposer = undefined
+
+    function unwrap(result) {
+      if (result && typeof result === 'object' && 'ok' in result) {
+        if (!result.ok) throw new Error(result.error?.message ?? String(result.error))
+        return result.value
+      }
+      return result
+    }
+
+    function useMeshApi(ctx) {
+      const [api, setApi] = React.useState(() => ctx.remote?.mesh)
+      React.useEffect(() => {
+        let alive = true
+        const sync = () => { if (alive) setApi(ctx.remote?.mesh) }
+        void remoteReady.then(sync)
+        const timer = setInterval(() => { if (ctx.remote?.mesh !== undefined) sync() }, 250)
+        return () => { alive = false; clearInterval(timer) }
+      }, [ctx])
+      return api
+    }
+
+    function useMeshState(ctx, api) {
       const [state, setState] = React.useState({
-        leads: [], unassigned: [], deliveryMode: 'steer', contextThreshold: 0.75, records: [],
+        leads: [], unassigned: [], sessions: [], deliveryMode: 'steer', contextThreshold: 0.75, records: [],
       })
       const [error, setError] = React.useState('')
       const [busy, setBusy] = React.useState(false)
       const [dialog, setDialog] = React.useState(null)
 
+      const call = React.useCallback((method, args) => {
+        if (api === undefined) throw new Error('mesh Remote 尚未就绪')
+        return unwrap(api[method](args))
+      }, [api])
+
       const refresh = React.useCallback(async () => {
+        if (api === undefined) return
         try {
-          const next = await ctx.remote.mesh.getState()
-          setState(next)
+          const next = await call('getState')
+          setState({ ...next, sessions: next.sessions ?? [] })
           setError('')
         } catch (cause) {
           setError(String(cause))
         }
-      }, [ctx])
+      }, [api, call])
 
-      React.useEffect(() => {
-        void refresh()
-        const off = ctx.remote.$on('mesh/changed', () => { void refresh() })
-        return () => off?.()
-      }, [ctx, refresh])
+      React.useEffect(() => { void refresh() }, [refresh])
+      React.useEffect(() => ctx.remote?.$on?.('mesh/changed', () => { void refresh() }), [ctx, refresh])
 
       const run = React.useCallback(async (fn) => {
         setBusy(true)
         setError('')
         try {
-          await fn()
+          await fn(call)
           await refresh()
         } catch (cause) {
           setError(String(cause))
@@ -179,7 +234,7 @@ window.__ModuleLoader__.load({
         }
       }, [refresh])
 
-      return { state, error, busy, dialog, setDialog, run }
+      return { state, error, busy, dialog, setDialog, run, call, refresh }
     }
 
     function Icon({ name, size = 16 }) {
@@ -189,19 +244,33 @@ window.__ModuleLoader__.load({
           h('line', { x1: 12, y1: 12, x2: 5, y2: 19 }), h('line', { x1: 12, y1: 12, x2: 19, y2: 19 })),
         lead: h('path', { key: 'p', d: 'M12 3l2.6 5.3 5.9.9-4.3 4.2 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.2l5.9-.9L12 3z', fill: 'currentColor' }),
       }
-      return h('svg', {
-        viewBox: '0 0 24 24', width: size, height: size, 'aria-hidden': true,
-        style: { display: 'block' },
-      }, name === 'lead' ? paths.lead : paths.mesh,
+      return h('svg', { viewBox: '0 0 24 24', width: size, height: size, 'aria-hidden': true, style: { display: 'block' } },
+        name === 'lead' ? paths.lead : paths.mesh,
         h('circle', { cx: 12, cy: 12, r: 2.4, fill: 'currentColor' }))
     }
 
     function Button({ children, onClick, disabled, variant }) {
-      return h('button', {
-        type: 'button',
-        className: `mesh-btn${variant ? ` mesh-btn-${variant}` : ''}`,
-        onClick, disabled,
-      }, children)
+      return h('button', { type: 'button', className: `mesh-btn${variant ? ` mesh-btn-${variant}` : ''}`, onClick, disabled }, children)
+    }
+
+    function Dropdown({ value, options, onChange, disabled, placeholder }) {
+      const [open, setOpen] = React.useState(false)
+      const selected = options.find(option => option.value === value)
+      return h('div', { className: 'mesh-dropdown' },
+        h('button', {
+          type: 'button', className: 'mesh-dropdown-trigger', disabled,
+          onClick: () => setOpen(v => !v),
+        }, selected?.label ?? placeholder ?? '', h('span', { className: 'mesh-dropdown-chevron' }, '▾')),
+        open && h('div', { className: 'mesh-dropdown-menu' },
+          options.length === 0
+            ? h('div', { className: 'mesh-empty-members' }, placeholder)
+            : h('div', null, ...options.map(option => h('button', {
+              type: 'button', key: option.value, className: 'mesh-dropdown-item',
+              'data-active': option.value === value ? 'true' : 'false',
+              onClick: () => { setOpen(false); if (option.value !== value) onChange(option.value) },
+            }, option.label))),
+        ),
+      )
     }
 
     function Section({ title, count, right, children, empty, hint }) {
@@ -222,47 +291,34 @@ window.__ModuleLoader__.load({
         h('div', { className: `mesh-avatar${isLead ? ' mesh-avatar-lead' : ''}` },
           isLead ? h(Icon, { name: 'lead', size: 14 }) : (item.title || shortId(item.sessionId)).slice(0, 2).toUpperCase()),
         h('div', { className: 'mesh-row-main' },
-          h('button', {
-            type: 'button', className: 'mesh-row-title', title: t('openSession'),
-            onClick: () => onOpen(item.sessionId),
-          }, item.title || shortId(item.sessionId)),
-          h('div', { className: 'mesh-row-meta' },
-            shortId(item.sessionId),
-            item.live === false ? ' · persisted' : '',
-          ),
+          h('button', { type: 'button', className: 'mesh-row-title', title: t('openSession'), onClick: () => onOpen(item.sessionId) },
+            item.title || shortId(item.sessionId)),
+          h('div', { className: 'mesh-row-meta' }, shortId(item.sessionId), item.live === false ? ' · persisted' : ''),
         ),
-        isLead && h('span', { className: 'mesh-tag mesh-tag-lead' },
-          h('span', { className: 'mesh-dot' }), t('leadBadge')),
-        pct !== undefined && h('span', {
-          className: `mesh-tag${pct >= 75 ? ' mesh-tag-warn' : ''}`,
-          title: `${t('context')} ${pct}%`,
-        }, `${pct}%`),
-        !full && item.permissionPreset !== 'unknown' && h('span', { className: 'mesh-tag mesh-tag-warn' },
-          t('limitedAccess')),
+        isLead && h('span', { className: 'mesh-tag mesh-tag-lead' }, h('span', { className: 'mesh-dot' }), t('leadBadge')),
+        pct !== undefined && h('span', { className: `mesh-tag${pct >= 75 ? ' mesh-tag-warn' : ''}`, title: `${t('context')} ${pct}%` }, `${pct}%`),
+        !full && item.permissionPreset !== 'unknown' && h('span', { className: 'mesh-tag mesh-tag-warn' }, t('limitedAccess')),
         full && h('span', { className: 'mesh-tag' }, t('fullAccess')),
         actions && h('div', { className: 'mesh-row-actions' }, actions),
       )
     }
 
     function SelectDialog({ title, options, t, onPick, onClose }) {
-      const [value, setValue] = React.useState('')
+      const [value, setValue] = React.useState(options[0]?.value ?? '')
       return h('div', { className: 'mesh-modal-mask', onClick: onClose },
         h('div', { className: 'mesh-modal', onClick: e => e.stopPropagation() },
           h('h3', { className: 'mesh-modal-title' }, title),
-          h('select', {
-            className: 'mesh-select',
-            style: { width: '100%', height: 36 },
-            value,
-            onChange: e => setValue(e.target.value),
-          },
-            h('option', { value: '' }, t('selectSession')),
-            ...options.map(option => h('option', { key: option.sessionId, value: option.sessionId },
-              `${option.title || shortId(option.sessionId)} · ${shortId(option.sessionId)}`)),
+          h('div', { className: 'mesh-dropdown', style: { display: 'block' } },
+            h(Dropdown, {
+              value,
+              options,
+              onChange: setValue,
+              placeholder: t('selectSession'),
+            }),
           ),
           h('div', { className: 'mesh-modal-foot' },
             h(Button, { onClick: onClose }, t('cancel')),
-            h(Button, { variant: 'primary', disabled: value === '', onClick: () => { onPick(value); onClose() } },
-              t('confirm')),
+            h(Button, { variant: 'primary', disabled: value === '', onClick: () => { onPick(value); onClose() } }, t('confirm')),
           ),
         ),
       )
@@ -273,12 +329,8 @@ window.__ModuleLoader__.load({
         return {
           name: `${shortId(record.fromSessionId || '?')} ${record.accepted ? '→' : '↛'} ${shortId(record.targetSessionId)}`,
           extra: [
-            record.delivery && h('span', { key: 'mode', className: 'mesh-tag' },
-              record.delivery === 'steer' ? t('steer') : t('queue')),
-            h('span', {
-              key: 'state',
-              className: `mesh-tag ${record.accepted ? '' : 'mesh-tag-error'}`,
-            }, record.accepted ? t('accepted') : t('failed')),
+            record.delivery && h('span', { key: 'mode', className: 'mesh-tag' }, record.delivery === 'steer' ? t('steer') : t('queue')),
+            h('span', { key: 'state', className: `mesh-tag ${record.accepted ? '' : 'mesh-tag-error'}` }, record.accepted ? t('accepted') : t('failed')),
             record.leadSessionId && h('span', { key: 'lead', className: 'mesh-tag mesh-tag-lead' }, t('leadBadge')),
           ],
           summary: record.summary,
@@ -288,15 +340,13 @@ window.__ModuleLoader__.load({
       if (record.kind === 'refresh-lead' || record.kind === 'refresh-member') {
         return {
           name: `${t('refresh')} · ${record.kind === 'refresh-lead' ? t('leads') : t('members')}`,
-          extra: [h('span', { key: 'id', className: 'mesh-tag' },
-            `${shortId(record.oldSessionId)} → ${shortId(record.newSessionId)}`)],
+          extra: [h('span', { key: 'id', className: 'mesh-tag' }, `${shortId(record.oldSessionId)} → ${shortId(record.newSessionId)}`)],
         }
       }
       if (record.kind === 'alert') {
         return {
           name: `${t('alert')} · ${shortId(record.sessionId)}`,
-          extra: [h('span', { key: 'pct', className: 'mesh-tag mesh-tag-warn' },
-            `${Math.round((record.ratio || 0) * 100)}%`)],
+          extra: [h('span', { key: 'pct', className: 'mesh-tag mesh-tag-warn' }, `${Math.round((record.ratio || 0) * 100)}%`)],
         }
       }
       return { name: `${t(record.kind) !== record.kind ? t(record.kind) : record.kind} · ${shortId(record.sessionId || record.leadSessionId)}`, extra: [] }
@@ -310,13 +360,9 @@ window.__ModuleLoader__.load({
           const info = recordDetails(record, t)
           const tone = record.kind === 'delivery'
             ? record.accepted ? 'var(--dsw-alias-state-business-primary)' : 'var(--dsw-alias-state-error-primary)'
-            : record.kind === 'alert' ? 'var(--dsw-alias-state-warning-primary)'
-              : 'var(--dsw-alias-border-l3)'
+            : record.kind === 'alert' ? 'var(--dsw-alias-state-warning-primary)' : 'var(--dsw-alias-border-l3)'
           const isOpen = expanded === record.id
-          return h('div', {
-            key: record.id, className: 'mesh-event',
-            style: { '--mesh-event-tone': tone },
-          },
+          return h('div', { key: record.id, className: 'mesh-event', style: { '--mesh-event-tone': tone } },
             h('div', { className: 'mesh-event-top' },
               h('span', { className: 'mesh-event-time' }, new Date(record.time).toLocaleTimeString()),
               h('span', { className: 'mesh-event-name' }, info.name),
@@ -325,8 +371,7 @@ window.__ModuleLoader__.load({
                 h(Button, { variant: 'ghost', onClick: () => onOpen(record.targetSessionId) }, t('openSession'))),
             ),
             info.summary && h('div', {
-              className: 'mesh-event-summary',
-              'data-open': isOpen ? 'true' : 'false',
+              className: 'mesh-event-summary', 'data-open': isOpen ? 'true' : 'false',
               onClick: () => setExpanded(isOpen ? null : record.id),
             }, info.summary),
             info.error && h('div', { className: 'mesh-event-error' }, info.error),
@@ -337,30 +382,26 @@ window.__ModuleLoader__.load({
 
     function MeshPanel({ ctx, t }) {
       const uiWorkspace = ctx.get('uiWorkspace')
-      const { state, error, busy, dialog, setDialog, run } = useMeshState(ctx)
-      const onOpen = React.useCallback(sessionId => {
-        uiWorkspace?.openSession?.(sessionId)
-      }, [uiWorkspace])
+      const api = useMeshApi(ctx)
+      const { state, error, busy, dialog, setDialog, run } = useMeshState(ctx, api)
+      const onOpen = React.useCallback(sessionId => uiWorkspace?.openSession?.(sessionId), [uiWorkspace])
+      const sessionLabel = item => `${item.title || shortId(item.sessionId)} · ${shortId(item.sessionId)}`
+      const sessionOptions = items => (items ?? []).map(item => ({ value: item.sessionId, label: sessionLabel(item) }))
 
       const memberActions = (leadId, item) => [
         h(Button, { key: 'stop', variant: 'danger', disabled: busy,
-          onClick: () => run(() => ctx.remote.mesh.stopMember({ leadSessionId: leadId, sessionId: item.sessionId })) },
-          t('stop')),
+          onClick: () => run(call => call('stopMember', { leadSessionId: leadId, sessionId: item.sessionId })) }, t('stop')),
         h(Button, { key: 'refresh', disabled: busy,
-          onClick: () => run(() => ctx.remote.mesh.refreshMember({ leadSessionId: leadId, sessionId: item.sessionId })) },
-          t('refreshMember')),
+          onClick: () => run(call => call('refreshMember', { leadSessionId: leadId, sessionId: item.sessionId })) }, t('refreshMember')),
         h(Button, { key: 'unbind', variant: 'ghost', disabled: busy,
-          onClick: () => run(() => ctx.remote.mesh.unbindMember({ leadSessionId: leadId, sessionId: item.sessionId })) },
-          t('unbind')),
+          onClick: () => run(call => call('unbindMember', { leadSessionId: leadId, sessionId: item.sessionId })) }, t('unbind')),
       ]
 
       const unassignedActions = item => [
         h(Button, { key: 'lead', disabled: busy,
-          onClick: () => run(() => ctx.remote.mesh.setLead({ sessionId: item.sessionId, enabled: true })) },
-          t('setLead')),
+          onClick: () => run(call => call('setLead', { sessionId: item.sessionId, enabled: true })) }, t('setLead')),
         h(Button, { key: 'bind', variant: 'ghost', disabled: busy || state.leads.length === 0,
-          onClick: () => setDialog({ kind: 'bind', options: state.unassigned }) },
-          t('bind')),
+          onClick: () => setDialog({ kind: 'bind', options: sessionOptions(state.sessions) }) }, t('bind')),
       ]
 
       return h('div', { className: 'mesh-page' },
@@ -374,24 +415,26 @@ window.__ModuleLoader__.load({
           ),
           h('div', { className: 'mesh-toolbar' },
             h('span', { className: 'mesh-section-hint' }, t('modeHint')),
-            h('div', { className: 'mesh-segmented' },
-              h('button', {
-                type: 'button', 'data-active': state.deliveryMode === 'steer',
-                disabled: busy, onClick: () => run(() => ctx.remote.mesh.setDeliveryMode({ mode: 'steer' })),
-              }, t('steer')),
-              h('button', {
-                type: 'button', 'data-active': state.deliveryMode === 'queue',
-                disabled: busy, onClick: () => run(() => ctx.remote.mesh.setDeliveryMode({ mode: 'queue' })),
-              }, t('queue')),
-            ),
+            h(Dropdown, {
+              value: state.deliveryMode,
+              disabled: busy || api === undefined,
+              options: [
+                { value: 'steer', label: t('steer') },
+                { value: 'queue', label: t('queue') },
+              ],
+              onChange: mode => run(call => call('setDeliveryMode', { mode })),
+              placeholder: t('deliveryMode'),
+            }),
             h(Button, {
-              variant: 'primary', disabled: busy,
-              onClick: () => setDialog({ kind: 'setLead', options: state.unassigned }),
+              variant: 'primary', disabled: busy || api === undefined,
+              onClick: () => setDialog({
+                kind: 'setLead',
+                options: sessionOptions(state.sessions.filter(item => !state.leads.some(lead => lead.sessionId === item.sessionId))),
+              }),
             }, t('setLead')),
           ),
         ),
-        error && h('div', { className: 'mesh-error' },
-          h('span', null, `${t('errorPrefix')}: ${error}`)),
+        error && h('div', { className: 'mesh-error' }, `${t('errorPrefix')}: ${error}`),
         h(Section, { title: t('leads'), count: state.leads.length, empty: t('empty') },
           ...state.leads.map(lead => h('div', { key: lead.sessionId, className: 'mesh-lead-card' },
             h(SessionRow, {
@@ -399,14 +442,14 @@ window.__ModuleLoader__.load({
               t, onOpen, isLead: true,
               actions: [
                 h(Button, { key: 'refresh', disabled: busy,
-                  onClick: () => run(() => ctx.remote.mesh.refreshLead({ leadSessionId: lead.sessionId })) },
-                  t('refreshLead')),
+                  onClick: () => run(call => call('refreshLead', { leadSessionId: lead.sessionId })) }, t('refreshLead')),
                 h(Button, { key: 'bind', disabled: busy,
-                  onClick: () => setDialog({ kind: 'bind', leadId: lead.sessionId, options: state.unassigned }) },
-                  t('bind')),
+                  onClick: () => setDialog({
+                    kind: 'bind', leadId: lead.sessionId,
+                    options: sessionOptions(state.sessions.filter(item => !lead.members.some(m => m.sessionId === item.sessionId))),
+                  }) }, t('bind')),
                 h(Button, { key: 'unset', variant: 'ghost', disabled: busy,
-                  onClick: () => run(() => ctx.remote.mesh.setLead({ sessionId: lead.sessionId, enabled: false })) },
-                  t('unsetLead')),
+                  onClick: () => run(call => call('setLead', { sessionId: lead.sessionId, enabled: false })) }, t('unsetLead')),
               ],
             }),
             h('div', { className: 'mesh-members' },
@@ -422,55 +465,89 @@ window.__ModuleLoader__.load({
           )),
         ),
         h(Section, { title: t('unassigned'), count: state.unassigned.length, empty: t('empty') },
-          ...state.unassigned.map(item => h(SessionRow, {
-            key: item.sessionId, item, t, onOpen,
-            actions: unassignedActions(item),
-          })),
+          ...state.unassigned.map(item => h(SessionRow, { key: item.sessionId, item, t, onOpen, actions: unassignedActions(item) })),
         ),
         h(Section, { title: t('deliveries'), count: state.records.length, empty: t('empty') },
           h(DeliveryLog, { records: state.records, t, onOpen }),
         ),
         dialog && h(SelectDialog, {
-          title: dialog.kind === 'bind' ? t('bind') : t('setLead'),
+          title: dialog.kind === 'bind' ? `${t('bind')} · ${t('selectSession')}` : t('setLead'),
           options: dialog.options || [],
           t,
           onClose: () => setDialog(null),
           onPick: sessionId => {
             if (dialog.kind === 'bind') {
-              void run(() => ctx.remote.mesh.bindMember({ leadSessionId: dialog.leadId, sessionId }))
+              void run(call => call('bindMember', { leadSessionId: dialog.leadId, sessionId }))
             } else {
-              void run(() => ctx.remote.mesh.setLead({ sessionId, enabled: true }))
+              void run(call => call('setLead', { sessionId, enabled: true }))
             }
           },
         }),
       )
     }
 
+    function MeshIcon({ size }) {
+      return h('svg', { viewBox: '0 0 24 24', width: size || 16, height: size || 16, 'aria-hidden': true, style: { display: 'block' } },
+        h('g', { stroke: 'currentColor', strokeWidth: 1.7, fill: 'none', strokeLinecap: 'round' },
+          h('line', { x1: 12, y1: 12, x2: 5, y2: 5 }), h('line', { x1: 12, y1: 12, x2: 19, y2: 5 }),
+          h('line', { x1: 12, y1: 12, x2: 5, y2: 19 }), h('line', { x1: 12, y1: 12, x2: 19, y2: 19 })),
+        h('circle', { cx: 12, cy: 12, r: 2.4, fill: 'currentColor' }),
+        h('circle', { cx: 5, cy: 5, r: 1.8, fill: 'currentColor' }), h('circle', { cx: 19, cy: 5, r: 1.8, fill: 'currentColor' }),
+        h('circle', { cx: 5, cy: 19, r: 1.8, fill: 'currentColor' }), h('circle', { cx: 19, cy: 19, r: 1.8, fill: 'currentColor' }))
+    }
+
+    function MenuEntry({ t, action, ctx }) {
+      return function MeshMenuItem({ sessionId, useMenuOpenState }) {
+        const [, setOpen] = useMenuOpenState?.() ?? [false, () => {}]
+        const [state, setState] = React.useState({ leads: [], sessions: [] })
+        React.useEffect(() => {
+          const api = ctx.remote?.mesh
+          if (api === undefined) return
+          void unwrap(api.getState()).then(next => setState(next)).catch(() => {})
+        }, [ctx])
+        const isLead = state.leads?.some(lead => lead.sessionId === sessionId)
+        return h('div', null,
+          h('button', {
+            type: 'button', className: 'mesh-menu-item', role: 'menuitem',
+            onClick: () => {
+              setOpen(false)
+              const api = ctx.remote?.mesh
+              if (api === undefined) return
+              void Promise.resolve(unwrap(api[action === 'lead' ? 'setLead' : 'bindMember'](
+                action === 'lead' ? { sessionId, enabled: !isLead } : { leadSessionId: state.leads?.[0]?.sessionId, sessionId }
+              )))
+            },
+          }, action === 'lead' ? (isLead ? t('unsetLead') : t('setLead')) : t('bind')),
+        )
+      }
+    }
+
     return {
       inject: ['slots', 'layout', 'locale', 'remote'],
       apply(ctx) {
-        ctx.effect(() => installStyles(ctx), 'mesh: styles')
+        ctx.effect(installStyles, 'mesh: styles')
         ctx.effect(() => {
           ctx.locale.register('mesh', 'en', LABELS.en)
           ctx.locale.register('mesh', 'zh', LABELS.zh)
           return () => {}
         }, 'mesh: locale')
+        remoteReady = (ctx.remote?.$mount?.(MESH_REMOTE) ?? Promise.resolve())
+          .then(dispose => { remoteDisposer = dispose })
+          .catch(error => { console.error('[mesh] remote mount failed', error) })
+        ctx.effect(() => () => {
+          if (remoteDisposer !== undefined) void remoteDisposer()
+          remoteDisposer = undefined
+        }, 'mesh: remote disposer')
         ctx.effect(() => ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
-          name: 'sidebar.panellist',
-          id: 'mesh',
-          order: 2,
-          label: () => 'Agent 网格',
-          locale: 'mesh',
-        }, function MeshPanelIcon({ size }) {
-          return h(Icon, { name: 'mesh', size: size || 16 })
-        })), 'mesh: sidebar entry')
+          name: 'sidebar.panellist', id: 'mesh', order: 2,
+          label: () => 'Agent 网格', locale: 'mesh',
+        }, function MeshPanelIcon({ size }) { return h(Icon, { name: 'mesh', size: size || 16 }) })), 'mesh: sidebar entry')
         ctx.effect(() => ctx.slots.inject('main', () => ctx.slots.register({
-          name: 'main',
-          key: 'mesh',
-          locale: 'mesh',
-        }, function MeshPanelEntry({ t }) {
-          return h(MeshPanel, { ctx, t })
-        })), 'mesh: main panel')
+          name: 'main', key: 'mesh', locale: 'mesh',
+        }, function MeshPanelEntry({ t }) { return h(MeshPanel, { ctx, t }) })), 'mesh: main panel')
+        ctx.effect(() => ctx.slots.inject('sidebar.workspaces.session.menu.item', () =>
+          ctx.slots.register({ name: 'sidebar.workspaces.session.menu.item', id: 'mesh-set-lead', order: 400 },
+            MenuEntry({ t: LABELS.zh, action: 'lead', ctx }))), 'mesh: session menu lead')
       },
     }
   },
