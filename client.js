@@ -12,34 +12,34 @@ window.__ModuleLoader__.load({
 .mesh-page * { box-sizing: border-box; }
 .mesh-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 0.5px solid var(--dsw-alias-border-l3); }
 .mesh-title-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.mesh-title-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none; border-radius: var(--dsw-radius-lg, 10px); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-l2); color: var(--dsw-alias-state-business-primary); }
+.mesh-title-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none; border-radius: var(--dsw-radius-lg, 10px); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-state-business-primary); }
 .mesh-title { margin: 0; font-size: 20px; font-weight: 600; line-height: 28px; letter-spacing: -0.01em; }
 .mesh-subtitle { margin: 2px 0 0; font-size: 12px; color: var(--dsw-alias-label-tertiary); }
 .mesh-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .mesh-section { margin-bottom: 28px; }
 .mesh-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .mesh-section-title { margin: 0; font-size: 14px; font-weight: 600; line-height: 22px; color: var(--dsw-alias-label-primary); display: inline-flex; align-items: center; gap: 8px; }
-.mesh-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 18px; padding: 0 6px; border-radius: 9px; font-size: 11px; font-weight: 500; background: var(--dsw-alias-bg-l2); color: var(--dsw-alias-label-secondary); }
+.mesh-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 18px; padding: 0 6px; border-radius: 9px; font-size: 11px; font-weight: 500; background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-secondary); }
 .mesh-section-hint { font-size: 12px; color: var(--dsw-alias-label-tertiary); }
-.mesh-lead-card { border: 0.5px solid var(--dsw-alias-border-l3); border-radius: var(--mesh-radius); background: var(--dsw-alias-bg-l1); padding: 12px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); }
+.mesh-lead-card { border: 0.5px solid var(--dsw-alias-border-l3); border-radius: var(--mesh-radius); background: var(--dsw-alias-bg-layer-1); padding: 12px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); }
 .mesh-lead-card > .mesh-row { border: 0; background: transparent; padding: 4px 4px 10px; }
 .mesh-members { margin-left: 18px; padding-left: 14px; border-left: 1.5px solid var(--dsw-alias-border-l3); display: flex; flex-direction: column; gap: 4px; }
 .mesh-empty-members { font-size: 12px; color: var(--dsw-alias-label-tertiary); padding: 6px 8px; }
-.mesh-row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 10px; border: 0.5px solid transparent; border-radius: var(--mesh-radius-sm); background: var(--dsw-alias-bg-l2); transition: background 140ms ease, border-color 140ms ease; }
+.mesh-row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 10px; border: 0.5px solid transparent; border-radius: var(--mesh-radius-sm); background: var(--dsw-alias-bg-layer-2); transition: background 140ms ease, border-color 140ms ease; }
 @media (hover: hover) { .mesh-row:hover { background: var(--dsw-alias-interactive-bg-hover); border-color: var(--dsw-alias-border-l3); } }
-.mesh-avatar { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex: none; border-radius: 8px; font-size: 11px; font-weight: 600; background: var(--dsw-alias-bg-l3); color: var(--dsw-alias-label-secondary); }
+.mesh-avatar { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex: none; border-radius: 8px; font-size: 11px; font-weight: 600; background: var(--dsw-alias-bg-layer-3); color: var(--dsw-alias-label-secondary); }
 .mesh-avatar-lead { background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 14%, transparent); color: var(--dsw-alias-state-business-primary); }
 .mesh-row-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .mesh-row-title { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 500; line-height: 19px; text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mesh-row-title:hover { color: var(--dsw-alias-state-business-primary); }
 .mesh-row-meta { font-size: 11px; line-height: 15px; color: var(--dsw-alias-label-tertiary); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mesh-row-actions { display: flex; align-items: center; gap: 6px; flex: none; flex-wrap: wrap; justify-content: flex-end; }
-.mesh-tag { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px; border-radius: 10px; font-size: 11px; line-height: 1; font-weight: 500; white-space: nowrap; color: var(--dsw-alias-label-secondary); background: var(--dsw-alias-bg-l3); }
+.mesh-tag { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px; border-radius: 10px; font-size: 11px; line-height: 1; font-weight: 500; white-space: nowrap; color: var(--dsw-alias-label-secondary); background: var(--dsw-alias-bg-layer-3); }
 .mesh-tag-lead { color: var(--dsw-alias-state-business-primary); background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent); }
-.mesh-tag-warn { color: var(--dsw-alias-state-warning-primary); background: color-mix(in srgb, var(--dsw-alias-state-warning-primary) 12%, transparent); }
+.mesh-tag-warn { color: var(--dsw-alias-state-warn-primary); background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 12%, transparent); }
 .mesh-tag-error { color: var(--dsw-alias-state-error-primary); background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 12%, transparent); }
 .mesh-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.mesh-btn { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: var(--dsw-radius-md, 8px); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-l1); color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; line-height: 18px; cursor: pointer; white-space: nowrap; transition: background 140ms ease; }
+.mesh-btn { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: var(--dsw-radius-md, 8px); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; line-height: 18px; cursor: pointer; white-space: nowrap; transition: background 140ms ease; }
 .mesh-btn:focus-visible { outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 1px; }
 .mesh-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 @media (hover: hover) { .mesh-btn:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); } }
@@ -48,16 +48,16 @@ window.__ModuleLoader__.load({
 @media (hover: hover) { .mesh-btn-danger:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover-danger); } }
 .mesh-btn-ghost { border-color: transparent; background: transparent; color: var(--dsw-alias-label-secondary); }
 .mesh-dropdown { position: relative; display: inline-block; }
-.mesh-dropdown-trigger { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border-radius: var(--dsw-radius-md, 8px); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-l1); color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; cursor: pointer; }
+.mesh-dropdown-trigger { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border-radius: var(--dsw-radius-md, 8px); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; cursor: pointer; }
 .mesh-dropdown-trigger:disabled { opacity: 0.45; cursor: not-allowed; }
 .mesh-dropdown-chevron { font-size: 10px; opacity: 0.6; }
-.mesh-dropdown-menu { position: absolute; top: calc(100% + 4px); right: 0; min-width: 140px; max-height: 280px; overflow-y: auto; padding: 4px; border-radius: var(--dsw-radius-md, 8px); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-l1); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22); z-index: 1100; }
+.mesh-dropdown-menu { position: absolute; top: calc(100% + 4px); right: 0; min-width: 140px; max-height: 280px; overflow-y: auto; padding: 4px; border-radius: var(--dsw-radius-md, 8px); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-layer-1); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22); z-index: 1100; }
 .mesh-dropdown-item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 30px; padding: 5px 9px; border: 0; border-radius: 6px; background: transparent; color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
 .mesh-dropdown-item[data-active='true'] { color: var(--dsw-alias-state-business-primary); font-weight: 500; }
 @media (hover: hover) { .mesh-dropdown-item:hover { background: var(--dsw-alias-interactive-bg-hover); } }
 .mesh-error { padding: 10px 12px; margin-bottom: 18px; border-radius: var(--mesh-radius-sm); border: 0.5px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 25%, transparent); background: var(--dsw-alias-interactive-bg-hover-danger); color: var(--dsw-alias-state-error-primary); font-size: 12px; }
 .mesh-timeline { display: flex; flex-direction: column; gap: 8px; }
-.mesh-event { position: relative; padding: 10px 14px 10px 18px; border: 0.5px solid var(--dsw-alias-border-l3); border-radius: var(--mesh-radius-sm); background: var(--dsw-alias-bg-l1); }
+.mesh-event { position: relative; padding: 10px 14px 10px 18px; border: 0.5px solid var(--dsw-alias-border-l3); border-radius: var(--mesh-radius-sm); background: var(--dsw-alias-bg-layer-1); }
 .mesh-event::before { content: ''; position: absolute; left: 7px; top: 14px; bottom: 14px; width: 2px; border-radius: 1px; background: var(--mesh-event-tone, var(--dsw-alias-border-l3)); }
 .mesh-event-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; line-height: 18px; }
 .mesh-event-time { color: var(--dsw-alias-label-tertiary); font-variant-numeric: tabular-nums; font-size: 11px; }
@@ -68,7 +68,7 @@ window.__ModuleLoader__.load({
 .mesh-event-spacer { margin-left: auto; }
 .mesh-empty { padding: 22px; text-align: center; font-size: 12px; color: var(--dsw-alias-label-tertiary); border: 0.5px dashed var(--dsw-alias-border-l3); border-radius: var(--mesh-radius-sm); }
 .mesh-modal-mask { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, 0.38); display: flex; align-items: center; justify-content: center; padding: 20px; }
-.mesh-modal { width: min(460px, 100%); padding: 20px; border-radius: var(--mesh-radius); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-l1); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28); }
+.mesh-modal { width: min(460px, 100%); padding: 20px; border-radius: var(--mesh-radius); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-layer-1); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28); }
 .mesh-modal-title { margin: 0 0 14px; font-size: 15px; font-weight: 600; }
 .mesh-modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 .mesh-menu-item { display: flex; align-items: center; width: 100%; min-height: 30px; padding: 4px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
@@ -174,6 +174,11 @@ window.__ModuleLoader__.load({
     let remoteReady = Promise.resolve()
     let remoteDisposer = undefined
 
+    /** Read the mounted Remote namespace safely without declaring a circular inject. */
+    function meshApi(ctx) {
+      try { return ctx.get?.('remote.mesh') } catch { return undefined }
+    }
+
     function unwrap(result) {
       if (result && typeof result === 'object' && 'ok' in result) {
         if (!result.ok) throw new Error(result.error?.message ?? String(result.error))
@@ -182,13 +187,25 @@ window.__ModuleLoader__.load({
       return result
     }
 
+    /** Call the generated Remote namespace method, which takes positional args. */
+    function invokeMesh(api, method, args) {
+      const fn = api?.[method]
+      if (typeof fn !== 'function') throw new Error(`mesh Remote 方法 ${method} 尚未就绪`)
+      const paramCount = MESH_REMOTE.descriptors.find(d => d.method === method)?.parameters?.length ?? 0
+      const result = paramCount === 0 ? fn() : fn(args ?? {})
+      return unwrap(result)
+    }
+
     function useMeshApi(ctx) {
-      const [api, setApi] = React.useState(() => ctx.remote?.mesh)
+      const [api, setApi] = React.useState(() => meshApi(ctx))
       React.useEffect(() => {
         let alive = true
-        const sync = () => { if (alive) setApi(ctx.remote?.mesh) }
+        const sync = (value) => { if (alive) setApi(value ?? meshApi(ctx)) }
         void remoteReady.then(sync)
-        const timer = setInterval(() => { if (ctx.remote?.mesh !== undefined) sync() }, 250)
+        const timer = setInterval(() => {
+          const current = meshApi(ctx)
+          if (current !== undefined) sync(current)
+        }, 250)
         return () => { alive = false; clearInterval(timer) }
       }, [ctx])
       return api
@@ -204,14 +221,21 @@ window.__ModuleLoader__.load({
 
       const call = React.useCallback((method, args) => {
         if (api === undefined) throw new Error('mesh Remote 尚未就绪')
-        return unwrap(api[method](args))
+        return invokeMesh(api, method, args)
       }, [api])
 
       const refresh = React.useCallback(async () => {
         if (api === undefined) return
         try {
-          const next = await call('getState')
-          setState({ ...next, sessions: next.sessions ?? [] })
+          const next = await call('getState') ?? {}
+          setState({
+            leads: Array.isArray(next.leads) ? next.leads : [],
+            unassigned: Array.isArray(next.unassigned) ? next.unassigned : [],
+            sessions: Array.isArray(next.sessions) ? next.sessions : [],
+            deliveryMode: next.deliveryMode === 'queue' ? 'queue' : 'steer',
+            contextThreshold: next.contextThreshold ?? 0.75,
+            records: Array.isArray(next.records) ? next.records : [],
+          })
           setError('')
         } catch (cause) {
           setError(String(cause))
@@ -360,7 +384,7 @@ window.__ModuleLoader__.load({
           const info = recordDetails(record, t)
           const tone = record.kind === 'delivery'
             ? record.accepted ? 'var(--dsw-alias-state-business-primary)' : 'var(--dsw-alias-state-error-primary)'
-            : record.kind === 'alert' ? 'var(--dsw-alias-state-warning-primary)' : 'var(--dsw-alias-border-l3)'
+            : record.kind === 'alert' ? 'var(--dsw-alias-state-warn-primary)' : 'var(--dsw-alias-border-l3)'
           const isOpen = expanded === record.id
           return h('div', { key: record.id, className: 'mesh-event', style: { '--mesh-event-tone': tone } },
             h('div', { className: 'mesh-event-top' },
@@ -496,14 +520,31 @@ window.__ModuleLoader__.load({
         h('circle', { cx: 5, cy: 19, r: 1.8, fill: 'currentColor' }), h('circle', { cx: 19, cy: 19, r: 1.8, fill: 'currentColor' }))
     }
 
+    class MeshBoundary extends React.Component {
+      constructor(props) {
+        super(props)
+        this.state = { error: null }
+      }
+      static getDerivedStateFromError(error) {
+        return { error: String(error) }
+      }
+      render() {
+        if (this.state.error !== null) {
+          return h('div', { className: 'mesh-page' },
+            h('div', { className: 'mesh-error' }, `Agent 网格渲染出错：${this.state.error}`))
+        }
+        return this.props.children
+      }
+    }
+
     function MenuEntry({ t, action, ctx }) {
       return function MeshMenuItem({ sessionId, useMenuOpenState }) {
         const [, setOpen] = useMenuOpenState?.() ?? [false, () => {}]
         const [state, setState] = React.useState({ leads: [], sessions: [] })
         React.useEffect(() => {
-          const api = ctx.remote?.mesh
+          const api = meshApi(ctx)
           if (api === undefined) return
-          void unwrap(api.getState()).then(next => setState(next)).catch(() => {})
+          void invokeMesh(api, 'getState').then(next => setState(next)).catch(() => {})
         }, [ctx])
         const isLead = state.leads?.some(lead => lead.sessionId === sessionId)
         return h('div', null,
@@ -511,11 +552,12 @@ window.__ModuleLoader__.load({
             type: 'button', className: 'mesh-menu-item', role: 'menuitem',
             onClick: () => {
               setOpen(false)
-              const api = ctx.remote?.mesh
+              const api = meshApi(ctx)
               if (api === undefined) return
-              void Promise.resolve(unwrap(api[action === 'lead' ? 'setLead' : 'bindMember'](
+              void Promise.resolve(invokeMesh(api,
+                action === 'lead' ? 'setLead' : 'bindMember',
                 action === 'lead' ? { sessionId, enabled: !isLead } : { leadSessionId: state.leads?.[0]?.sessionId, sessionId }
-              )))
+              ))
             },
           }, action === 'lead' ? (isLead ? t('unsetLead') : t('setLead')) : t('bind')),
         )
@@ -544,7 +586,9 @@ window.__ModuleLoader__.load({
         }, function MeshPanelIcon({ size }) { return h(Icon, { name: 'mesh', size: size || 16 }) })), 'mesh: sidebar entry')
         ctx.effect(() => ctx.slots.inject('main', () => ctx.slots.register({
           name: 'main', key: 'mesh', locale: 'mesh',
-        }, function MeshPanelEntry({ t }) { return h(MeshPanel, { ctx, t }) })), 'mesh: main panel')
+        }, function MeshPanelEntry({ t }) {
+          return h(MeshBoundary, null, h(MeshPanel, { ctx, t }))
+        })), 'mesh: main panel')
         ctx.effect(() => ctx.slots.inject('sidebar.workspaces.session.menu.item', () =>
           ctx.slots.register({ name: 'sidebar.workspaces.session.menu.item', id: 'mesh-set-lead', order: 400 },
             MenuEntry({ t: LABELS.zh, action: 'lead', ctx }))), 'mesh: session menu lead')

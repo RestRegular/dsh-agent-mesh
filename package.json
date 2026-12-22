@@ -1,6 +1,6 @@
 {
   "name": "@restregular/dsh-agent-mesh",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Multi-lead agent mesh with sidebar roster, bounded messaging and session refresh for DeepSeek Harness",
   "publishConfig": { "access": "public" },
   "type": "module",
@@ -33,6 +33,7 @@
         "@deepseek-ai/dsh-client-ui-layout",
         "@deepseek-ai/dsh-client-ui-sidebar",
         "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-context-menu",
         "@deepseek-ai/dsh-client-ui-renderer",
         "@deepseek-ai/dsh-client-locale"
       ]
