@@ -1,4 +1,4 @@
-/** Client half of the Agent mesh bundle: sidebar entry + dedicated mesh panel. */
+/** Client half of the Agent mesh bundle: Chinese sidebar entry + polished mesh panel. */
 
 window.__ModuleLoader__.load({
   id: '@restregular/dsh-agent-mesh',
@@ -6,8 +6,140 @@ window.__ModuleLoader__.load({
     const React = require('react')
     const h = React.createElement
 
+    const STYLE_ID = 'dsh-agent-mesh-styles'
+    const CSS = `
+.mesh-page {
+  --mesh-radius: var(--dsw-radius-xl, 14px);
+  --mesh-radius-sm: var(--dsw-radius-md, 8px);
+  box-sizing: border-box; width: 100%; max-width: 1040px; margin: 0 auto;
+  padding: 28px 28px 64px; color: var(--dsw-alias-label-primary);
+  font-size: 13px; line-height: 20px;
+}
+.mesh-page * { box-sizing: border-box; }
+.mesh-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 0.5px solid var(--dsw-alias-border-l3); }
+.mesh-title-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.mesh-title-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none; border-radius: var(--dsw-radius-lg, 10px); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-l2); color: var(--dsw-alias-state-business-primary); }
+.mesh-title { margin: 0; font-size: 20px; font-weight: 600; line-height: 28px; letter-spacing: -0.01em; }
+.mesh-subtitle { margin: 2px 0 0; font-size: 12px; color: var(--dsw-alias-label-tertiary); }
+.mesh-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mesh-section { margin-bottom: 28px; }
+.mesh-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.mesh-section-title { margin: 0; font-size: 14px; font-weight: 600; line-height: 22px; color: var(--dsw-alias-label-primary); display: inline-flex; align-items: center; gap: 8px; }
+.mesh-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 18px; padding: 0 6px; border-radius: 9px; font-size: 11px; font-weight: 500; background: var(--dsw-alias-bg-l2); color: var(--dsw-alias-label-secondary); }
+.mesh-section-hint { font-size: 12px; color: var(--dsw-alias-label-tertiary); }
+.mesh-lead-card { border: 0.5px solid var(--dsw-alias-border-l3); border-radius: var(--mesh-radius); background: var(--dsw-alias-bg-l1); padding: 12px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); }
+.mesh-lead-card > .mesh-row { border: 0; background: transparent; padding: 4px 4px 10px; }
+.mesh-members { margin-left: 18px; padding-left: 14px; border-left: 1.5px solid var(--dsw-alias-border-l3); display: flex; flex-direction: column; gap: 4px; }
+.mesh-empty-members { font-size: 12px; color: var(--dsw-alias-label-tertiary); padding: 6px 8px; }
+.mesh-row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 10px; border: 0.5px solid transparent; border-radius: var(--mesh-radius-sm); background: var(--dsw-alias-bg-l2); transition: background 140ms ease, border-color 140ms ease; }
+@media (hover: hover) { .mesh-row:hover { background: var(--dsw-alias-interactive-bg-hover); border-color: var(--dsw-alias-border-l3); } }
+.mesh-avatar { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex: none; border-radius: 8px; font-size: 11px; font-weight: 600; background: var(--dsw-alias-bg-l3); color: var(--dsw-alias-label-secondary); }
+.mesh-avatar-lead { background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 14%, transparent); color: var(--dsw-alias-state-business-primary); }
+.mesh-row-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mesh-row-title { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 500; line-height: 19px; text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mesh-row-title:hover { color: var(--dsw-alias-state-business-primary); }
+.mesh-row-meta { font-size: 11px; line-height: 15px; color: var(--dsw-alias-label-tertiary); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mesh-row-actions { display: flex; align-items: center; gap: 6px; flex: none; flex-wrap: wrap; justify-content: flex-end; }
+.mesh-tag { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px; border-radius: 10px; font-size: 11px; line-height: 1; font-weight: 500; white-space: nowrap; color: var(--dsw-alias-label-secondary); background: var(--dsw-alias-bg-l3); }
+.mesh-tag-lead { color: var(--dsw-alias-state-business-primary); background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent); }
+.mesh-tag-warn { color: var(--dsw-alias-state-warning-primary); background: color-mix(in srgb, var(--dsw-alias-state-warning-primary) 12%, transparent); }
+.mesh-tag-error { color: var(--dsw-alias-state-error-primary); background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 12%, transparent); }
+.mesh-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.mesh-btn { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border-radius: var(--dsw-radius-md, 8px); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-l1); color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; line-height: 18px; cursor: pointer; white-space: nowrap; transition: background 140ms ease; }
+.mesh-btn:focus-visible { outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 1px; }
+.mesh-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (hover: hover) { .mesh-btn:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); } }
+.mesh-btn-primary { border-color: transparent; background: var(--dsw-alias-state-business-primary); color: var(--dsw-alias-label-primary-foreground); }
+.mesh-btn-danger { color: var(--dsw-alias-state-error-primary); border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 28%, transparent); }
+@media (hover: hover) { .mesh-btn-danger:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover-danger); } }
+.mesh-btn-ghost { border-color: transparent; background: transparent; color: var(--dsw-alias-label-secondary); }
+.mesh-select { height: 30px; padding: 0 9px; border-radius: var(--dsw-radius-md, 8px); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-l1); color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; cursor: pointer; }
+.mesh-segmented { display: inline-flex; padding: 2px; gap: 2px; border: 0.5px solid var(--dsw-alias-border-l3); border-radius: var(--dsw-radius-md, 8px); background: var(--dsw-alias-bg-l2); }
+.mesh-segmented > button { height: 24px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-size: 12px; cursor: pointer; }
+.mesh-segmented > button[data-active='true'] { background: var(--dsw-alias-bg-l1); color: var(--dsw-alias-label-primary); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+.mesh-error { padding: 10px 12px; margin-bottom: 18px; border-radius: var(--mesh-radius-sm); border: 0.5px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 25%, transparent); background: var(--dsw-alias-interactive-bg-hover-danger); color: var(--dsw-alias-state-error-primary); font-size: 12px; }
+.mesh-timeline { display: flex; flex-direction: column; gap: 8px; }
+.mesh-event { position: relative; padding: 10px 14px 10px 18px; border: 0.5px solid var(--dsw-alias-border-l3); border-radius: var(--mesh-radius-sm); background: var(--dsw-alias-bg-l1); }
+.mesh-event::before { content: ''; position: absolute; left: 7px; top: 14px; bottom: 14px; width: 2px; border-radius: 1px; background: var(--mesh-event-tone, var(--dsw-alias-border-l3)); }
+.mesh-event-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; line-height: 18px; }
+.mesh-event-time { color: var(--dsw-alias-label-tertiary); font-variant-numeric: tabular-nums; font-size: 11px; }
+.mesh-event-name { font-weight: 500; color: var(--dsw-alias-label-primary); }
+.mesh-event-summary { margin-top: 6px; font-size: 12px; line-height: 19px; color: var(--dsw-alias-label-secondary); cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mesh-event-summary[data-open='true'] { white-space: pre-wrap; }
+.mesh-event-error { margin-top: 6px; font-size: 11px; line-height: 17px; color: var(--dsw-alias-state-error-primary); white-space: pre-wrap; }
+.mesh-event-spacer { margin-left: auto; }
+.mesh-empty { padding: 22px; text-align: center; font-size: 12px; color: var(--dsw-alias-label-tertiary); border: 0.5px dashed var(--dsw-alias-border-l3); border-radius: var(--mesh-radius-sm); }
+.mesh-modal-mask { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, 0.38); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.mesh-modal { width: min(460px, 100%); padding: 20px; border-radius: var(--mesh-radius); border: 0.5px solid var(--dsw-alias-border-l3); background: var(--dsw-alias-bg-l1); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28); }
+.mesh-modal-title { margin: 0 0 14px; font-size: 15px; font-weight: 600; }
+.mesh-modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+`
+
+    function installStyles(ctx) {
+      if (typeof document === 'undefined') return () => {}
+      let style = document.getElementById(STYLE_ID)
+      if (style === null) {
+        style = document.createElement('style')
+        style.id = STYLE_ID
+        style.textContent = CSS
+        document.head.appendChild(style)
+        return () => { style.remove() }
+      }
+      return () => {}
+    }
+
+    const LABELS = {
+      en: {
+        panel: 'Agent mesh', subtitle: 'Multi-lead roster and direct delivery',
+        leads: 'Leads', members: 'Bound members', unassigned: 'Unassigned sessions',
+        deliveries: 'Delivery log', setLead: 'Set as lead', unsetLead: 'Remove lead',
+        bind: 'Bind to lead', unbind: 'Unbind', stop: 'Force stop',
+        refreshLead: 'Refresh lead', refreshMember: 'Refresh member',
+        fixPermission: 'Set full access', deliveryMode: 'Delivery mode',
+        steer: 'Interrupt (steer)', queue: 'Queue', fullAccess: 'Full access',
+        limitedAccess: 'Limited access', context: 'Context', accepted: 'Accepted',
+        failed: 'Failed', refresh: 'Refresh', alert: 'Alert', empty: 'Nothing here yet',
+        noMembers: 'No bound members', cancel: 'Cancel', confirm: 'Confirm',
+        selectSession: 'Select a session', openSession: 'Open session',
+        leadBadge: 'LEAD', modeHint: 'Default delivery', errorPrefix: 'Error',
+        added: 'Member added', permission: 'Permission', stopped: 'Force stopped',
+        archived: 'Archived', leadSet: 'Lead set', leadUnset: 'Lead removed',
+        bound: 'Bound', unbound: 'Unbound',
+      },
+      zh: {
+        panel: 'Agent 网格', subtitle: '多领导者名册与即时消息投递',
+        leads: '领导者', members: '已绑定成员', unassigned: '未绑定会话',
+        deliveries: '消息投递记录', setLead: '设为 lead', unsetLead: '取消 lead',
+        bind: '绑定现有会话', unbind: '解绑', stop: '强制停止',
+        refreshLead: '刷新 lead', refreshMember: '刷新成员',
+        fixPermission: '设为完全权限', deliveryMode: '投递策略',
+        steer: '插话', queue: '排队', fullAccess: '完全权限',
+        limitedAccess: '受限权限', context: '上下文', accepted: '已投递',
+        failed: '投递失败', refresh: '刷新', alert: '提醒', empty: '暂无记录',
+        noMembers: '尚未绑定成员', cancel: '取消', confirm: '确定',
+        selectSession: '选择会话', openSession: '打开会话',
+        leadBadge: 'LEAD', modeHint: '默认投递方式', errorPrefix: '出错',
+        added: '添加成员', permission: '权限', stopped: '强制停止',
+        archived: '归档', leadSet: '设为 lead', leadUnset: '取消 lead',
+        bound: '绑定', unbound: '解绑',
+      },
+    }
+
     function shortId(id) {
-      return typeof id === 'string' && id.length > 22 ? `${id.slice(0, 14)}…${id.slice(-4)}` : String(id ?? '')
+      const value = String(id ?? '')
+      return value.length > 20 ? `${value.slice(0, 12)}…${value.slice(-4)}` : value
+    }
+
+    function useT(ctx) {
+      const locale = ctx.get('locale')
+      const [active, setActive] = React.useState(() => locale?.getLocale?.().active ?? 'en')
+      React.useEffect(() => {
+        if (locale === undefined) return
+        const off = locale.subscribe?.(() => setActive(locale.getLocale?.().active ?? 'en'))
+        return () => off?.()
+      }, [locale])
+      const dict = LABELS[active] ?? LABELS[String(active).split('-')[0]] ?? LABELS.en
+      return React.useCallback(key => dict[key] ?? key, [dict])
     }
 
     function useMeshState(ctx) {
@@ -31,7 +163,7 @@ window.__ModuleLoader__.load({
       React.useEffect(() => {
         void refresh()
         const off = ctx.remote.$on('mesh/changed', () => { void refresh() })
-        return () => off()
+        return () => off?.()
       }, [ctx, refresh])
 
       const run = React.useCallback(async (fn) => {
@@ -47,191 +179,157 @@ window.__ModuleLoader__.load({
         }
       }, [refresh])
 
-      return { state, error, busy, dialog, setDialog, run, refresh }
+      return { state, error, busy, dialog, setDialog, run }
     }
 
-    function SessionRow({ item, t, action, onOpen, badge, children }) {
-      if (!item) return null
-      const pct = typeof item.pressureRatio === 'number'
-        ? Math.round(item.pressureRatio * 100)
-        : undefined
-      const full = item.permissionPreset === 'danger-full-access'
-      const style = {
-        display: 'flex', alignItems: 'center', gap: 8, padding: '7px 10px',
-        borderRadius: 8, border: '1px solid var(--dsw-alias-border-secondary)',
-        background: 'var(--dsw-alias-bg-secondary)', marginBottom: 6, flexWrap: 'wrap',
+    function Icon({ name, size = 16 }) {
+      const paths = {
+        mesh: h('g', { key: 'g', stroke: 'currentColor', strokeWidth: 1.7, fill: 'none', strokeLinecap: 'round' },
+          h('line', { x1: 12, y1: 12, x2: 5, y2: 5 }), h('line', { x1: 12, y1: 12, x2: 19, y2: 5 }),
+          h('line', { x1: 12, y1: 12, x2: 5, y2: 19 }), h('line', { x1: 12, y1: 12, x2: 19, y2: 19 })),
+        lead: h('path', { key: 'p', d: 'M12 3l2.6 5.3 5.9.9-4.3 4.2 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.2l5.9-.9L12 3z', fill: 'currentColor' }),
       }
-      return h('div', { style },
-        h('button', {
-          type: 'button',
-          title: t('openSession'),
-          onClick: () => onOpen(item.sessionId),
-          style: {
-            border: 'none', background: 'none', color: 'var(--dsw-alias-fg-primary)',
-            cursor: 'pointer', flex: '1 1 180px', textAlign: 'left', padding: 0,
-            fontSize: 13, fontWeight: 500,
-          },
-        }, item.title || shortId(item.sessionId), h('span', {
-          style: { marginLeft: 6, opacity: 0.6, fontWeight: 400, fontSize: 11 },
-        }, shortId(item.sessionId))),
-        badge,
-        pct !== undefined && h('span', {
-          title: `${t('context')} ${pct}%`,
-          style: {
-            fontSize: 11, padding: '1px 6px', borderRadius: 10,
-            background: pct >= 75 ? 'var(--dsw-alias-bg-danger)' : 'var(--dsw-alias-bg-tertiary)',
-            color: pct >= 75 ? 'var(--dsw-alias-fg-danger)' : 'var(--dsw-alias-fg-secondary)',
-          },
-        }, `${pct}%`),
-        !full && h('span', {
-          style: {
-            fontSize: 11, padding: '1px 6px', borderRadius: 10,
-            background: 'var(--dsw-alias-bg-warning)', color: 'var(--dsw-alias-fg-warning)',
-          },
-        }, t('limitedAccess')),
-        action,
-        children,
-      )
+      return h('svg', {
+        viewBox: '0 0 24 24', width: size, height: size, 'aria-hidden': true,
+        style: { display: 'block' },
+      }, name === 'lead' ? paths.lead : paths.mesh,
+        h('circle', { cx: 12, cy: 12, r: 2.4, fill: 'currentColor' }))
     }
 
-    function Button({ children, onClick, disabled, tone }) {
+    function Button({ children, onClick, disabled, variant }) {
       return h('button', {
         type: 'button',
-        onClick,
-        disabled,
-        style: {
-          border: '1px solid var(--dsw-alias-border-secondary)',
-          borderRadius: 6,
-          padding: '3px 8px',
-          fontSize: 11,
-          cursor: disabled ? 'not-allowed' : 'pointer',
-          opacity: disabled ? 0.5 : 1,
-          background: tone === 'danger' ? 'var(--dsw-alias-bg-danger)' : 'var(--dsw-alias-bg-tertiary)',
-          color: tone === 'danger' ? 'var(--dsw-alias-fg-danger)' : 'var(--dsw-alias-fg-primary)',
-        },
+        className: `mesh-btn${variant ? ` mesh-btn-${variant}` : ''}`,
+        onClick, disabled,
       }, children)
     }
 
-    function Section({ title, children, right }) {
-      return h('section', { style: { marginBottom: 18 } },
-        h('div', {
-          style: {
-            display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-            marginBottom: 8, fontSize: 12, fontWeight: 600,
-            color: 'var(--dsw-alias-fg-secondary)', textTransform: 'uppercase', letterSpacing: '0.04em',
-          },
-        }, h('span', null, title), right),
-        children,
+    function Section({ title, count, right, children, empty, hint }) {
+      return h('section', { className: 'mesh-section' },
+        h('div', { className: 'mesh-section-head' },
+          h('h2', { className: 'mesh-section-title' },
+            title, count !== undefined && h('span', { className: 'mesh-count' }, count)),
+          right ?? (hint && h('span', { className: 'mesh-section-hint' }, hint))),
+        empty ? h('div', { className: 'mesh-empty' }, empty) : children,
+      )
+    }
+
+    function SessionRow({ item, t, onOpen, isLead, actions }) {
+      if (!item) return null
+      const pct = typeof item.pressureRatio === 'number' ? Math.round(item.pressureRatio * 100) : undefined
+      const full = item.permissionPreset === 'danger-full-access'
+      return h('div', { className: 'mesh-row' },
+        h('div', { className: `mesh-avatar${isLead ? ' mesh-avatar-lead' : ''}` },
+          isLead ? h(Icon, { name: 'lead', size: 14 }) : (item.title || shortId(item.sessionId)).slice(0, 2).toUpperCase()),
+        h('div', { className: 'mesh-row-main' },
+          h('button', {
+            type: 'button', className: 'mesh-row-title', title: t('openSession'),
+            onClick: () => onOpen(item.sessionId),
+          }, item.title || shortId(item.sessionId)),
+          h('div', { className: 'mesh-row-meta' },
+            shortId(item.sessionId),
+            item.live === false ? ' · persisted' : '',
+          ),
+        ),
+        isLead && h('span', { className: 'mesh-tag mesh-tag-lead' },
+          h('span', { className: 'mesh-dot' }), t('leadBadge')),
+        pct !== undefined && h('span', {
+          className: `mesh-tag${pct >= 75 ? ' mesh-tag-warn' : ''}`,
+          title: `${t('context')} ${pct}%`,
+        }, `${pct}%`),
+        !full && item.permissionPreset !== 'unknown' && h('span', { className: 'mesh-tag mesh-tag-warn' },
+          t('limitedAccess')),
+        full && h('span', { className: 'mesh-tag' }, t('fullAccess')),
+        actions && h('div', { className: 'mesh-row-actions' }, actions),
       )
     }
 
     function SelectDialog({ title, options, t, onPick, onClose }) {
       const [value, setValue] = React.useState('')
-      return h('div', {
-        style: {
-          position: 'fixed', inset: 0, zIndex: 1000,
-          background: 'rgba(0,0,0,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-        },
-        onClick: onClose,
-      }, h('div', {
-        style: {
-          minWidth: 340, maxWidth: 520, padding: 18, borderRadius: 12,
-          background: 'var(--dsw-alias-bg-primary)', color: 'var(--dsw-alias-fg-primary)',
-          border: '1px solid var(--dsw-alias-border-secondary)',
-          boxShadow: '0 20px 60px rgba(0,0,0,0.35)',
-        },
-        onClick: event => event.stopPropagation(),
-      },
-        h('div', { style: { fontSize: 14, fontWeight: 600, marginBottom: 12 } }, title),
-        h('select', {
-          value,
-          onChange: event => setValue(event.target.value),
-          style: {
-            width: '100%', padding: '7px 9px', borderRadius: 6,
-            background: 'var(--dsw-alias-bg-secondary)', color: 'var(--dsw-alias-fg-primary)',
-            border: '1px solid var(--dsw-alias-border-secondary)', marginBottom: 14,
+      return h('div', { className: 'mesh-modal-mask', onClick: onClose },
+        h('div', { className: 'mesh-modal', onClick: e => e.stopPropagation() },
+          h('h3', { className: 'mesh-modal-title' }, title),
+          h('select', {
+            className: 'mesh-select',
+            style: { width: '100%', height: 36 },
+            value,
+            onChange: e => setValue(e.target.value),
           },
-        },
-          h('option', { value: '' }, t('selectSession')),
-          ...options.map(option => h('option', { key: option.sessionId, value: option.sessionId },
-            `${option.title || shortId(option.sessionId)} · ${shortId(option.sessionId)}`)),
+            h('option', { value: '' }, t('selectSession')),
+            ...options.map(option => h('option', { key: option.sessionId, value: option.sessionId },
+              `${option.title || shortId(option.sessionId)} · ${shortId(option.sessionId)}`)),
+          ),
+          h('div', { className: 'mesh-modal-foot' },
+            h(Button, { onClick: onClose }, t('cancel')),
+            h(Button, { variant: 'primary', disabled: value === '', onClick: () => { onPick(value); onClose() } },
+              t('confirm')),
+          ),
         ),
-        h('div', { style: { display: 'flex', justifyContent: 'flex-end', gap: 8 } },
-          h(Button, { onClick: onClose }, t('cancel')),
-          h(Button, {
-            disabled: value === '',
-            onClick: () => { onPick(value); onClose() },
-          }, t('confirm')),
-        ),
-      ))
+      )
+    }
+
+    function recordDetails(record, t) {
+      if (record.kind === 'delivery') {
+        return {
+          name: `${shortId(record.fromSessionId || '?')} ${record.accepted ? '→' : '↛'} ${shortId(record.targetSessionId)}`,
+          extra: [
+            record.delivery && h('span', { key: 'mode', className: 'mesh-tag' },
+              record.delivery === 'steer' ? t('steer') : t('queue')),
+            h('span', {
+              key: 'state',
+              className: `mesh-tag ${record.accepted ? '' : 'mesh-tag-error'}`,
+            }, record.accepted ? t('accepted') : t('failed')),
+            record.leadSessionId && h('span', { key: 'lead', className: 'mesh-tag mesh-tag-lead' }, t('leadBadge')),
+          ],
+          summary: record.summary,
+          error: record.error,
+        }
+      }
+      if (record.kind === 'refresh-lead' || record.kind === 'refresh-member') {
+        return {
+          name: `${t('refresh')} · ${record.kind === 'refresh-lead' ? t('leads') : t('members')}`,
+          extra: [h('span', { key: 'id', className: 'mesh-tag' },
+            `${shortId(record.oldSessionId)} → ${shortId(record.newSessionId)}`)],
+        }
+      }
+      if (record.kind === 'alert') {
+        return {
+          name: `${t('alert')} · ${shortId(record.sessionId)}`,
+          extra: [h('span', { key: 'pct', className: 'mesh-tag mesh-tag-warn' },
+            `${Math.round((record.ratio || 0) * 100)}%`)],
+        }
+      }
+      return { name: `${t(record.kind) !== record.kind ? t(record.kind) : record.kind} · ${shortId(record.sessionId || record.leadSessionId)}`, extra: [] }
     }
 
     function DeliveryLog({ records, t, onOpen }) {
       const [expanded, setExpanded] = React.useState(null)
-      if (!records || records.length === 0) {
-        return h('div', { style: { opacity: 0.6, fontSize: 12 } }, t('empty'))
-      }
-      const toneFor = (record) => {
-        if (record.kind === 'delivery') return record.accepted ? 'success' : 'danger'
-        if (record.kind === 'alert' || record.kind === 'permission') return 'warning'
-        return 'info'
-      }
-      const colorFor = (tone) => ({
-        success: 'var(--dsw-alias-fg-success)',
-        danger: 'var(--dsw-alias-fg-danger)',
-        warning: 'var(--dsw-alias-fg-warning)',
-        info: 'var(--dsw-alias-fg-info)',
-      }[tone] || 'var(--dsw-alias-fg-secondary)')
-      return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 8 } },
+      if (!records || records.length === 0) return h('div', { className: 'mesh-empty' }, t('empty'))
+      return h('div', { className: 'mesh-timeline' },
         ...records.map(record => {
-          const tone = toneFor(record)
+          const info = recordDetails(record, t)
+          const tone = record.kind === 'delivery'
+            ? record.accepted ? 'var(--dsw-alias-state-business-primary)' : 'var(--dsw-alias-state-error-primary)'
+            : record.kind === 'alert' ? 'var(--dsw-alias-state-warning-primary)'
+              : 'var(--dsw-alias-border-l3)'
           const isOpen = expanded === record.id
-          const head = record.kind === 'delivery'
-            ? `${shortId(record.fromSessionId || '?')} → ${shortId(record.targetSessionId)}`
-            : record.kind === 'refresh-lead'
-              ? `${t('refresh')} lead: ${shortId(record.oldSessionId)} → ${shortId(record.newSessionId)}`
-              : record.kind === 'refresh-member'
-                ? `${t('refresh')} member: ${shortId(record.oldSessionId)} → ${shortId(record.newSessionId)}`
-                : record.kind === 'alert'
-                  ? `${t('alert')} ${shortId(record.sessionId)} · ${Math.round((record.ratio || 0) * 100)}%`
-                  : `${record.kind} · ${shortId(record.sessionId || record.leadSessionId || '')}`
           return h('div', {
-            key: record.id,
-            style: {
-              border: '1px solid var(--dsw-alias-border-secondary)',
-              borderLeft: `3px solid ${colorFor(tone)}`,
-              borderRadius: 8, padding: '9px 12px',
-              background: 'var(--dsw-alias-bg-secondary)', fontSize: 12,
-            },
+            key: record.id, className: 'mesh-event',
+            style: { '--mesh-event-tone': tone },
           },
-            h('div', { style: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' } },
-              h('span', { style: { opacity: 0.65, fontVariantNumeric: 'tabular-nums' } },
-                new Date(record.time).toLocaleTimeString()),
-              h('span', { style: { fontWeight: 600 } }, head),
-              record.delivery && h('span', {
-                style: {
-                  padding: '1px 6px', borderRadius: 10, fontSize: 10,
-                  background: 'var(--dsw-alias-bg-tertiary)', color: 'var(--dsw-alias-fg-secondary)',
-                },
-              }, record.delivery === 'steer' ? t('steer') : t('queue')),
-              record.kind === 'delivery' && h('span', { style: { color: colorFor(tone) } },
-                record.accepted ? t('accepted') : t('failed')),
-              record.via && h('span', { style: { opacity: 0.6, fontSize: 10 } }, record.via),
-              record.targetSessionId && h('span', { style: { marginLeft: 'auto' } },
-                h(Button, { onClick: () => onOpen(record.targetSessionId) }, t('openSession'))),
+            h('div', { className: 'mesh-event-top' },
+              h('span', { className: 'mesh-event-time' }, new Date(record.time).toLocaleTimeString()),
+              h('span', { className: 'mesh-event-name' }, info.name),
+              ...info.extra,
+              record.targetSessionId && h('div', { className: 'mesh-event-spacer' },
+                h(Button, { variant: 'ghost', onClick: () => onOpen(record.targetSessionId) }, t('openSession'))),
             ),
-            record.summary && h('div', {
+            info.summary && h('div', {
+              className: 'mesh-event-summary',
+              'data-open': isOpen ? 'true' : 'false',
               onClick: () => setExpanded(isOpen ? null : record.id),
-              style: {
-                marginTop: 6, cursor: 'pointer', opacity: 0.85,
-                whiteSpace: isOpen ? 'pre-wrap' : 'nowrap',
-                overflow: 'hidden', textOverflow: 'ellipsis',
-                color: 'var(--dsw-alias-fg-secondary)',
-              },
-            }, record.summary),
-            record.error && h('div', {
-              style: { marginTop: 6, color: 'var(--dsw-alias-fg-danger)', fontSize: 11, whiteSpace: 'pre-wrap' },
-            }, record.error),
+            }, info.summary),
+            info.error && h('div', { className: 'mesh-event-error' }, info.error),
           )
         }),
       )
@@ -240,134 +338,96 @@ window.__ModuleLoader__.load({
     function MeshPanel({ ctx, t }) {
       const uiWorkspace = ctx.get('uiWorkspace')
       const { state, error, busy, dialog, setDialog, run } = useMeshState(ctx)
-      const onOpen = React.useCallback((sessionId) => {
+      const onOpen = React.useCallback(sessionId => {
         uiWorkspace?.openSession?.(sessionId)
       }, [uiWorkspace])
 
-      const rows = (items, leadId, unassigned) => items.map(item => h(SessionRow, {
-        key: item.sessionId,
-        item,
-        t,
-        onOpen,
-        badge: leadId !== undefined ? undefined : h('span', {
-          style: {
-            fontSize: 10, padding: '1px 6px', borderRadius: 10,
-            background: 'var(--dsw-alias-bg-accent)', color: 'var(--dsw-alias-fg-accent)',
-          },
-        }, t('leads')),
-        action: h('div', { style: { display: 'flex', gap: 4, flexWrap: 'wrap' } },
-          !unassigned && item.permissionPreset !== 'danger-full-access' && h(Button, {
-            disabled: busy,
-            onClick: () => run(() => ctx.remote.mesh.setFullAccess({ sessionId: item.sessionId })),
-          }, t('fixPermission')),
-          leadId !== undefined && h(Button, {
-            disabled: busy,
-            tone: 'danger',
-            onClick: () => run(() => ctx.remote.mesh.stopMember({ leadSessionId: leadId, sessionId: item.sessionId })),
-          }, t('stop')),
-          leadId !== undefined && h(Button, {
-            disabled: busy,
-            onClick: () => run(() => ctx.remote.mesh.refreshMember({ leadSessionId: leadId, sessionId: item.sessionId })),
-          }, t('refreshMember')),
-          leadId !== undefined && h(Button, {
-            disabled: busy,
-            onClick: () => run(() => ctx.remote.mesh.unbindMember({ leadSessionId: leadId, sessionId: item.sessionId })),
-          }, t('unbind')),
-          unassigned && h(Button, {
-            disabled: busy,
-            onClick: () => run(() => ctx.remote.mesh.setLead({ sessionId: item.sessionId, enabled: true })),
-          }, t('setLead')),
-          unassigned && h(Button, {
-            disabled: busy,
-            onClick: () => setDialog({ kind: 'bind', options: state.leads }),
-          }, t('bind')),
-        ),
-      }))
+      const memberActions = (leadId, item) => [
+        h(Button, { key: 'stop', variant: 'danger', disabled: busy,
+          onClick: () => run(() => ctx.remote.mesh.stopMember({ leadSessionId: leadId, sessionId: item.sessionId })) },
+          t('stop')),
+        h(Button, { key: 'refresh', disabled: busy,
+          onClick: () => run(() => ctx.remote.mesh.refreshMember({ leadSessionId: leadId, sessionId: item.sessionId })) },
+          t('refreshMember')),
+        h(Button, { key: 'unbind', variant: 'ghost', disabled: busy,
+          onClick: () => run(() => ctx.remote.mesh.unbindMember({ leadSessionId: leadId, sessionId: item.sessionId })) },
+          t('unbind')),
+      ]
 
-      return h('div', {
-        style: {
-          padding: '20px 24px', maxWidth: 980, margin: '0 auto',
-          color: 'var(--dsw-alias-fg-primary)',
-          background: 'var(--dsw-alias-bg-primary)', minHeight: '100%',
-        },
-      },
-        h('div', {
-          style: {
-            display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-            marginBottom: 18, gap: 12, flexWrap: 'wrap',
-          },
-        },
-          h('h1', { style: { fontSize: 20, fontWeight: 600, margin: 0 } }, t('panel')),
-          h('div', { style: { display: 'flex', alignItems: 'center', gap: 8 } },
-            h('span', { style: { fontSize: 12, opacity: 0.75 } }, t('deliveryMode')),
-            h('select', {
-              value: state.deliveryMode,
-              disabled: busy,
-              onChange: event => run(() => ctx.remote.mesh.setDeliveryMode({ mode: event.target.value })),
-              style: {
-                padding: '4px 8px', borderRadius: 6, fontSize: 12,
-                background: 'var(--dsw-alias-bg-secondary)', color: 'var(--dsw-alias-fg-primary)',
-                border: '1px solid var(--dsw-alias-border-secondary)',
-              },
-            },
-              h('option', { value: 'steer' }, t('steer')),
-              h('option', { value: 'queue' }, t('queue')),
+      const unassignedActions = item => [
+        h(Button, { key: 'lead', disabled: busy,
+          onClick: () => run(() => ctx.remote.mesh.setLead({ sessionId: item.sessionId, enabled: true })) },
+          t('setLead')),
+        h(Button, { key: 'bind', variant: 'ghost', disabled: busy || state.leads.length === 0,
+          onClick: () => setDialog({ kind: 'bind', options: state.unassigned }) },
+          t('bind')),
+      ]
+
+      return h('div', { className: 'mesh-page' },
+        h('header', { className: 'mesh-head' },
+          h('div', { className: 'mesh-title-wrap' },
+            h('span', { className: 'mesh-title-icon' }, h(Icon, { name: 'mesh', size: 20 })),
+            h('div', null,
+              h('h1', { className: 'mesh-title' }, t('panel')),
+              h('p', { className: 'mesh-subtitle' }, t('subtitle')),
+            ),
+          ),
+          h('div', { className: 'mesh-toolbar' },
+            h('span', { className: 'mesh-section-hint' }, t('modeHint')),
+            h('div', { className: 'mesh-segmented' },
+              h('button', {
+                type: 'button', 'data-active': state.deliveryMode === 'steer',
+                disabled: busy, onClick: () => run(() => ctx.remote.mesh.setDeliveryMode({ mode: 'steer' })),
+              }, t('steer')),
+              h('button', {
+                type: 'button', 'data-active': state.deliveryMode === 'queue',
+                disabled: busy, onClick: () => run(() => ctx.remote.mesh.setDeliveryMode({ mode: 'queue' })),
+              }, t('queue')),
             ),
             h(Button, {
-              disabled: busy,
-              onClick: () => setDialog({ kind: 'unassigned', options: state.unassigned }),
+              variant: 'primary', disabled: busy,
+              onClick: () => setDialog({ kind: 'setLead', options: state.unassigned }),
             }, t('setLead')),
           ),
         ),
-        error && h('div', {
-          style: {
-            padding: '8px 12px', marginBottom: 14, borderRadius: 8, fontSize: 12,
-            background: 'var(--dsw-alias-bg-danger)', color: 'var(--dsw-alias-fg-danger)',
-          },
-        }, error),
-        h(Section, { title: t('leads') },
-          state.leads.length === 0
-            ? h('div', { style: { opacity: 0.6, fontSize: 12 } }, t('empty'))
-            : h('div', null, ...state.leads.map(lead => h('div', {
-              key: lead.sessionId,
-              style: {
-                border: '1px solid var(--dsw-alias-border-secondary)',
-                borderRadius: 10, padding: 12, marginBottom: 10,
-                background: 'var(--dsw-alias-bg-tertiary)',
-              },
-            },
-              h(SessionRow, {
-                item: lead.info || { sessionId: lead.sessionId, title: '', permissionPreset: 'unknown' },
-                t,
-                onOpen,
-                badge: h('span', {
-                  style: {
-                    fontSize: 10, padding: '1px 6px', borderRadius: 10,
-                    background: 'var(--dsw-alias-bg-accent)', color: 'var(--dsw-alias-fg-accent)',
-                  },
-                }, t('leads')),
-                action: h('div', { style: { display: 'flex', gap: 4, flexWrap: 'wrap' } },
-                  h(Button, {
-                    disabled: busy,
-                    onClick: () => run(() => ctx.remote.mesh.refreshLead({ leadSessionId: lead.sessionId })),
-                  }, t('refreshLead')),
-                  h(Button, {
-                    disabled: busy,
-                    onClick: () => setDialog({ kind: 'bind', leadId: lead.sessionId, options: state.unassigned }),
-                  }, t('bind')),
-                  h(Button, {
-                    disabled: busy,
-                    onClick: () => run(() => ctx.remote.mesh.setLead({ sessionId: lead.sessionId, enabled: false })),
-                  }, t('unsetLead')),
-                ),
-              }),
-              rows(lead.members.map(member => member.info || { sessionId: member.sessionId, permissionPreset: 'unknown' }), lead.sessionId, false),
-            ))),
+        error && h('div', { className: 'mesh-error' },
+          h('span', null, `${t('errorPrefix')}: ${error}`)),
+        h(Section, { title: t('leads'), count: state.leads.length, empty: t('empty') },
+          ...state.leads.map(lead => h('div', { key: lead.sessionId, className: 'mesh-lead-card' },
+            h(SessionRow, {
+              item: lead.info || { sessionId: lead.sessionId, title: '', permissionPreset: 'unknown' },
+              t, onOpen, isLead: true,
+              actions: [
+                h(Button, { key: 'refresh', disabled: busy,
+                  onClick: () => run(() => ctx.remote.mesh.refreshLead({ leadSessionId: lead.sessionId })) },
+                  t('refreshLead')),
+                h(Button, { key: 'bind', disabled: busy,
+                  onClick: () => setDialog({ kind: 'bind', leadId: lead.sessionId, options: state.unassigned }) },
+                  t('bind')),
+                h(Button, { key: 'unset', variant: 'ghost', disabled: busy,
+                  onClick: () => run(() => ctx.remote.mesh.setLead({ sessionId: lead.sessionId, enabled: false })) },
+                  t('unsetLead')),
+              ],
+            }),
+            h('div', { className: 'mesh-members' },
+              lead.members.length === 0
+                ? h('div', { className: 'mesh-empty-members' }, t('noMembers'))
+                : h('div', null, ...lead.members.map(member => h(SessionRow, {
+                  key: member.sessionId,
+                  item: member.info || { sessionId: member.sessionId, title: '', permissionPreset: 'unknown' },
+                  t, onOpen,
+                  actions: memberActions(lead.sessionId, member.info || { sessionId: member.sessionId }),
+                }))),
+            ),
+          )),
         ),
-        h(Section, { title: t('unassigned') },
-          rows(state.unassigned, undefined, true),
+        h(Section, { title: t('unassigned'), count: state.unassigned.length, empty: t('empty') },
+          ...state.unassigned.map(item => h(SessionRow, {
+            key: item.sessionId, item, t, onOpen,
+            actions: unassignedActions(item),
+          })),
         ),
-        h(Section, { title: t('deliveries') },
+        h(Section, { title: t('deliveries'), count: state.records.length, empty: t('empty') },
           h(DeliveryLog, { records: state.records, t, onOpen }),
         ),
         dialog && h(SelectDialog, {
@@ -375,7 +435,7 @@ window.__ModuleLoader__.load({
           options: dialog.options || [],
           t,
           onClose: () => setDialog(null),
-          onPick: (sessionId) => {
+          onPick: sessionId => {
             if (dialog.kind === 'bind') {
               void run(() => ctx.remote.mesh.bindMember({ leadSessionId: dialog.leadId, sessionId }))
             } else {
@@ -386,75 +446,29 @@ window.__ModuleLoader__.load({
       )
     }
 
-    function MeshIcon({ size }) {
-      return h('svg', {
-        viewBox: '0 0 24 24', width: size || 16, height: size || 16,
-        'aria-hidden': true, style: { display: 'block' },
-      },
-        h('g', { stroke: 'currentColor', strokeWidth: 1.8, fill: 'none', strokeLinecap: 'round' },
-          h('line', { x1: 12, y1: 12, x2: 5, y2: 5 }),
-          h('line', { x1: 12, y1: 12, x2: 19, y2: 5 }),
-          h('line', { x1: 12, y1: 12, x2: 5, y2: 19 }),
-          h('line', { x1: 12, y1: 12, x2: 19, y2: 19 }),
-        ),
-        h('circle', { cx: 12, cy: 12, r: 2.6, fill: 'currentColor' }),
-        h('circle', { cx: 5, cy: 5, r: 1.8, fill: 'currentColor' }),
-        h('circle', { cx: 19, cy: 5, r: 1.8, fill: 'currentColor' }),
-        h('circle', { cx: 5, cy: 19, r: 1.8, fill: 'currentColor' }),
-        h('circle', { cx: 19, cy: 19, r: 1.8, fill: 'currentColor' }),
-      )
-    }
-
-    const LABELS = {
-      en: {
-        panel: 'Agent mesh', leads: 'Leads', members: 'Members', unassigned: 'Unassigned sessions',
-        deliveries: 'Delivery log', alerts: 'Context alerts', setLead: 'Set as lead', unsetLead: 'Remove lead',
-        bind: 'Bind to lead', unbind: 'Unbind', stop: 'Force stop', refreshLead: 'Refresh lead',
-        refreshMember: 'Refresh member', fixPermission: 'Set full access', deliveryMode: 'Delivery mode',
-        steer: 'Interrupt (steer)', queue: 'Queue', fullAccess: 'Full access', limitedAccess: 'Limited access',
-        context: 'Context', accepted: 'Accepted', failed: 'Failed', refresh: 'Refresh', alert: 'Alert',
-        empty: 'No entries yet', cancel: 'Cancel', confirm: 'Confirm', selectSession: 'Select a session',
-        openSession: 'Open session',
-      },
-      zh: {
-        panel: 'Agent 网格', leads: '领导者', members: '绑定成员', unassigned: '未绑定会话',
-        deliveries: '投递记录', alerts: '上下文提醒', setLead: '设为 lead', unsetLead: '取消 lead',
-        bind: '绑定到 lead', unbind: '解绑', stop: '强制停止', refreshLead: '刷新 lead',
-        refreshMember: '刷新成员', fixPermission: '设为完全权限', deliveryMode: '投递策略',
-        steer: '插话', queue: '排队', fullAccess: '完全权限', limitedAccess: '受限权限',
-        context: '上下文', accepted: '已接受', failed: '失败', refresh: '刷新', alert: '提醒',
-        empty: '暂无记录', cancel: '取消', confirm: '确定', selectSession: '选择会话',
-        openSession: '打开会话',
-      },
-    }
-
-    function useStrings(ctx) {
-      const locale = ctx.get('locale')
-      const [active, setActive] = React.useState(() => locale?.locale?.() ?? 'en')
-      React.useEffect(() => {
-        if (locale === undefined) return
-        const off = locale.subscribe?.(() => setActive(locale.locale?.() ?? 'en'))
-        return () => off?.()
-      }, [locale])
-      const dict = LABELS[active] ?? LABELS[active?.split?.('-')?.[0]] ?? LABELS.en
-      return React.useCallback(key => dict[key] ?? key, [dict])
-    }
-
     return {
       inject: ['slots', 'layout', 'locale', 'remote'],
       apply(ctx) {
+        ctx.effect(() => installStyles(ctx), 'mesh: styles')
+        ctx.effect(() => {
+          ctx.locale.register('mesh', 'en', LABELS.en)
+          ctx.locale.register('mesh', 'zh', LABELS.zh)
+          return () => {}
+        }, 'mesh: locale')
         ctx.effect(() => ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
           name: 'sidebar.panellist',
           id: 'mesh',
           order: 2,
-          label: () => 'Agent mesh',
-        }, MeshIcon)), 'mesh: sidebar entry')
-
+          label: { zh: 'Agent 网格', en: 'Agent mesh' },
+          locale: 'mesh',
+        }, function MeshPanelIcon({ size }) {
+          return h(Icon, { name: 'mesh', size: size || 16 })
+        })), 'mesh: sidebar entry')
         ctx.effect(() => ctx.slots.inject('main', () => ctx.slots.register({
           name: 'main',
           key: 'mesh',
-        }, function MeshPanelEntry() {
-          const t = useStrings(ctx)
+          locale: 'mesh',
+        }, function MeshPanelEntry({ t }) {
           return h(MeshPanel, { ctx, t })
         })), 'mesh: main panel')
       },
