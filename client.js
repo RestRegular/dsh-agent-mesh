@@ -459,7 +459,7 @@ window.__ModuleLoader__.load({
           name: 'sidebar.panellist',
           id: 'mesh',
           order: 2,
-          label: { zh: 'Agent 网格', en: 'Agent mesh' },
+          label: () => 'Agent 网格',
           locale: 'mesh',
         }, function MeshPanelIcon({ size }) {
           return h(Icon, { name: 'mesh', size: size || 16 })
